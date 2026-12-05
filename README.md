@@ -93,7 +93,7 @@ SES availability in regions can be checked in [latest AWS General Reference](htt
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_ses_user"></a> [ses\_user](#module\_ses\_user) | cloudposse/iam-system-user/aws | 1.2.1 |
+| <a name="module_ses_user"></a> [ses\_user](#module\_ses\_user) | cloudposse/iam-system-user/aws | 1.3.0 |
 | <a name="module_this"></a> [this](#module\_this) | cloudposse/label/null | 0.25.0 |
 
 ## Resources
@@ -158,13 +158,19 @@ SES availability in regions can be checked in [latest AWS General Reference](htt
 | Name | Description |
 | ---- | ----------- |
 | <a name="output_access_key_id"></a> [access\_key\_id](#output\_access\_key\_id) | The SMTP user which is access key ID. |
+| <a name="output_access_key_id_ssm_parameter_arn"></a> [access\_key\_id\_ssm\_parameter\_arn](#output\_access\_key\_id\_ssm\_parameter\_arn) | The ARN of the SSM parameter that stores the IAM user's access key ID. `null` if the access key is not created or not stored in SSM. |
+| <a name="output_access_key_id_ssm_parameter_name"></a> [access\_key\_id\_ssm\_parameter\_name](#output\_access\_key\_id\_ssm\_parameter\_name) | The name of the SSM parameter that stores the IAM user's access key ID. `null` if the access key is not created or not stored in SSM. |
 | <a name="output_custom_from_domain"></a> [custom\_from\_domain](#output\_custom\_from\_domain) | The custom mail FROM domain |
 | <a name="output_secret_access_key"></a> [secret\_access\_key](#output\_secret\_access\_key) | The IAM secret for usage with SES API. This will be written to the state file in plain text. |
+| <a name="output_secret_access_key_ssm_parameter_arn"></a> [secret\_access\_key\_ssm\_parameter\_arn](#output\_secret\_access\_key\_ssm\_parameter\_arn) | The ARN of the SSM parameter that stores the IAM user's secret access key. `null` if the access key is not created or not stored in SSM. |
+| <a name="output_secret_access_key_ssm_parameter_name"></a> [secret\_access\_key\_ssm\_parameter\_name](#output\_secret\_access\_key\_ssm\_parameter\_name) | The name of the SSM parameter that stores the IAM user's secret access key. `null` if the access key is not created or not stored in SSM. |
 | <a name="output_ses_dkim_tokens"></a> [ses\_dkim\_tokens](#output\_ses\_dkim\_tokens) | A list of DKIM Tokens which, when added to the DNS Domain as CNAME records, allows for receivers to verify that emails were indeed authorized by the domain owner. |
 | <a name="output_ses_domain_identity_arn"></a> [ses\_domain\_identity\_arn](#output\_ses\_domain\_identity\_arn) | The ARN of the SES domain identity |
 | <a name="output_ses_domain_identity_verification_token"></a> [ses\_domain\_identity\_verification\_token](#output\_ses\_domain\_identity\_verification\_token) | A code which when added to the domain as a TXT record will signal to SES that the owner of the domain has authorised SES to act on their behalf. The domain identity will be in state 'verification pending' until this is done. See below for an example of how this might be achieved when the domain is hosted in Route 53 and managed by Terraform. Find out more about verifying domains in Amazon SES in the AWS SES docs. |
 | <a name="output_ses_group_name"></a> [ses\_group\_name](#output\_ses\_group\_name) | The IAM group name |
 | <a name="output_ses_smtp_password"></a> [ses\_smtp\_password](#output\_ses\_smtp\_password) | The SMTP password. This will be written to the state file in plain text. |
+| <a name="output_ses_smtp_password_ssm_parameter_arn"></a> [ses\_smtp\_password\_ssm\_parameter\_arn](#output\_ses\_smtp\_password\_ssm\_parameter\_arn) | The ARN of the SSM parameter that stores the IAM user's SES SMTP password. `null` if the SMTP password is not created or not stored in SSM. |
+| <a name="output_ses_smtp_password_ssm_parameter_name"></a> [ses\_smtp\_password\_ssm\_parameter\_name](#output\_ses\_smtp\_password\_ssm\_parameter\_name) | The name of the SSM parameter that stores the IAM user's SES SMTP password. `null` if the SMTP password is not created or not stored in SSM. |
 | <a name="output_spf_record"></a> [spf\_record](#output\_spf\_record) | The SPF record for the domain. This is a TXT record that should be added to the domain's DNS settings to allow SES to send emails on behalf of the domain. |
 | <a name="output_user_arn"></a> [user\_arn](#output\_user\_arn) | The ARN assigned by AWS for this user. |
 | <a name="output_user_name"></a> [user\_name](#output\_user\_name) | Normalized IAM user name. |
