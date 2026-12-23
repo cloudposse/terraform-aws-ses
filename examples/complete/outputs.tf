@@ -40,3 +40,13 @@ output "access_key_id" {
   value       = module.ses.access_key_id
   description = "The SMTP user which is access key ID."
 }
+
+output "secret_access_key_ssm_parameter_name" {
+  value       = module.ses.secret_access_key_ssm_parameter_name
+  description = "The name of the SSM parameter that stores the IAM user's secret access key."
+}
+
+output "secret_access_key_ssm_parameter_arn" {
+  value       = module.ses.secret_access_key_ssm_parameter_arn
+  description = "The ARN of the SSM parameter that stores the IAM user's secret access key."
+}

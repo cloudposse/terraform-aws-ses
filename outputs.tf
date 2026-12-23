@@ -60,3 +60,33 @@ output "access_key_id" {
   value       = module.ses_user.access_key_id
   description = "The SMTP user which is access key ID."
 }
+
+output "access_key_id_ssm_parameter_name" {
+  value       = module.ses_user.access_key_id_ssm_path
+  description = "The name of the SSM parameter that stores the IAM user's access key ID. `null` if the access key is not created or not stored in SSM."
+}
+
+output "access_key_id_ssm_parameter_arn" {
+  value       = module.ses_user.access_key_id_ssm_arn
+  description = "The ARN of the SSM parameter that stores the IAM user's access key ID. `null` if the access key is not created or not stored in SSM."
+}
+
+output "secret_access_key_ssm_parameter_name" {
+  value       = module.ses_user.secret_access_key_ssm_path
+  description = "The name of the SSM parameter that stores the IAM user's secret access key. `null` if the access key is not created or not stored in SSM."
+}
+
+output "secret_access_key_ssm_parameter_arn" {
+  value       = module.ses_user.secret_access_key_ssm_arn
+  description = "The ARN of the SSM parameter that stores the IAM user's secret access key. `null` if the access key is not created or not stored in SSM."
+}
+
+output "ses_smtp_password_ssm_parameter_name" {
+  value       = module.ses_user.ses_smtp_password_v4_ssm_path
+  description = "The name of the SSM parameter that stores the IAM user's SES SMTP password. `null` if the SMTP password is not created or not stored in SSM."
+}
+
+output "ses_smtp_password_ssm_parameter_arn" {
+  value       = module.ses_user.ses_smtp_password_v4_ssm_arn
+  description = "The ARN of the SSM parameter that stores the IAM user's SES SMTP password. `null` if the SMTP password is not created or not stored in SSM."
+}

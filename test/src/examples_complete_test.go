@@ -67,4 +67,10 @@ func TestExamplesComplete(t *testing.T) {
 	userName := terraform.Output(t, terraformOptions, "user_name")
 	// Verify we're getting back the outputs we expect
 	assert.Equal(t, fmt.Sprintf("eg-test-ses-%s", platform), userName)
+
+	secretAccessKeySSMParameterName := terraform.Output(t, terraformOptions, "secret_access_key_ssm_parameter_name")
+	secretAccessKeySSMParameterARN := terraform.Output(t, terraformOptions, "secret_access_key_ssm_parameter_arn")
+	assert.NotEmpty(t, secretAccessKeySSMParameterName)
+	assert.True(t, strings.HasPrefix(secretAccessKeySSMParameterARN, "arn:aws:ssm:"))
+	assert.True(t, strings.HasSuffix(secretAccessKeySSMParameterARN, secretAccessKeySSMParameterName))
 }
